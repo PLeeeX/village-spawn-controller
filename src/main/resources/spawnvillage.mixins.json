@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.spawnvillage.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ListPoolElementAccessor",
+    "MinecraftServerSpawnMixin",
+    "PlayerSpawnFinderMixin",
+    "ServerLevelAccessor",
+    "ServerPlayerRespawnMixin",
+    "SinglePoolElementAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

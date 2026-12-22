@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "spawnvillage",
+  "version": "${version}",
+  "name": "Village Spawn & Respawn Controller",
+  "description": "Server-authoritative pre-chunk-load village spawn and respawn controller with staged chunk search, abandoned village exclusion, open-sky safe landing, temporary respawn survival checks, and cross-dimension respawn priority for Fabric 26+.",
+  "authors": [
+    "yatztaki"
+  ],
+  "contact": {
+    "homepage": "https://github.com/PLeeeX/village-spawn-controller",
+    "sources": "https://github.com/PLeeeX/village-spawn-controller",
+    "issues": "https://github.com/PLeeeX/village-spawn-controller/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/spawnvillage/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.spawnvillage.SpawnVillageMod"
+    ],
+    "server": [
+      "com.spawnvillage.SpawnVillageServerMod"
+    ],
+    "client": [
+      "com.spawnvillage.client.SpawnVillageClientMod"
+    ]
+  },
+  "mixins": [
+    "spawnvillage.mixins.json",
+    {
+      "config": "spawnvillage.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1 <27.0",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

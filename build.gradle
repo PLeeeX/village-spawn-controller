@@ -1,0 +1,91 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = "${project.version}+mc${project.mc_version_label}"
+group = project.group
+
+base {
+	archivesName = 'spawnvillage'
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"spawnvillage" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def modVersion = project.version
+	inputs.property "version", modVersion
+
+	filesMatching("fabric.mod.json") {
+		expand "version": modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 25
+	it.options.compilerArgs << "-Xlint:deprecation"
+}
+
+tasks.register('verifyLogic', JavaExec) {
+	group = 'verification'
+	description = 'Runs automated staged search, abandoned village exclusion, safe landing, survival check, and config validation tests.'
+	classpath = files(sourceSets.test.output, sourceSets.main.output, configurations.compileClasspath)
+	mainClass = 'com.spawnvillage.SpawnVillageVerificationSuite'
+	dependsOn tasks.named('testClasses')
+}
+
+tasks.named('test') {
+	enabled = false
+}
+
+tasks.named('check') {
+	dependsOn tasks.named('verifyLogic')
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_${projectName}" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+	}
+}

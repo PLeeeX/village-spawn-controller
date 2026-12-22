@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new feature or improvement for Village Spawn & Respawn Controller.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Clearly describe what you want and why it would be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed Behavior / Config Options
+      description: Share any suggested config keys, commands, or edge cases to consider.
