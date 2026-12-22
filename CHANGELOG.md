@@ -12,4 +12,4 @@ All notable changes to **Village Spawn & Respawn Controller** (`spawnvillage`) a
 - Cross-dimension death respawn priority (valid Overworld respawn -> verified temporary respawn -> staged re-search).
 - Versioned JSON config (`config/spawnvillage.json`, `configVersion: 4`) with validated `.bak` backup, atomic writes, and automatic migration.
 - OP-only `/spawnvillage debug status` and `/spawnvillage config reload` commands with English fallback text (`translatableWithFallback`) and `en_us` / `ja_jp` translations.
-- Automated `verifyLogic` verification suite and MC `26.3` cross-version bytecode audit compliance.
+- Automated `verifyLogic` verification suite and cross-version compatibility verified on Minecraft `26.3`, `26.4`, and `26.4.1` (`>=26.3 <27.0`).

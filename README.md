@@ -14,7 +14,7 @@ A server-authoritative Fabric mod for **Minecraft 26.x** (Java 25) that resolves
 - **Server-Side Ready**: Works cleanly on dedicated servers even with vanilla clients (all command responses include English fallbacks alongside full `en_us` / `ja_jp` translations).
 
 ## Requirements
-- **Minecraft**: `26.1` – `26.x` (`>=26.1 <27.0`; verified on `26.3` and built with `26.4.1`)
+- **Minecraft**: `26.3` – `26.x` (`>=26.3 <27.0`; verified on `26.3`, `26.4`, and `26.4.1`)
 - **Mod Loader**: Fabric Loader `>=0.18.4`
 - **Dependencies**: Fabric API
 - **Java**: Java 25+

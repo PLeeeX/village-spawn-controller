@@ -71,6 +71,7 @@ jobs:
           loaders: fabric
           game-versions: |
             26.3
+            26.4
             26.4.1
           version-type: ${{ inputs.release_channel || 'release' }}
           dependencies: |
