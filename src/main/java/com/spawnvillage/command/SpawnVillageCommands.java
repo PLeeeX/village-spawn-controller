@@ -17,6 +17,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.server.permissions.Permissions;
 
@@ -46,7 +47,9 @@ public final class SpawnVillageCommands {
 
 	/**
 	 * Registers /spawnvillage command nodes onto the given Brigadier dispatcher.
-	 * Uses Minecraft 26+ OP permission check (Permissions.COMMANDS_GAMEMASTER, equivalent to OP level 2+).
+	 * Uses vanilla Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER))
+	 * constructed lazily during command registration (after Minecraft Bootstrap) so both MC 26.3
+	 * and MC 26.4.1+ CommandBox.convertNodePermissionCheck accept the predicate.
 	 */
 	public static void registerCommands(
 		CommandDispatcher<CommandSourceStack> dispatcher,
@@ -58,7 +61,7 @@ public final class SpawnVillageCommands {
 		}
 		dispatcher.register(
 			Commands.literal("spawnvillage")
-				.requires(SpawnVillageCommands::hasOperatorPermission)
+				.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 				.then(Commands.literal("debug")
 					.then(Commands.literal("status")
 						.executes(ctx -> executeDebugStatus(ctx.getSource(), ctx.getSource().getPlayer()))))

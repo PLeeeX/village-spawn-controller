@@ -14,9 +14,12 @@ import com.spawnvillage.core.PlayerSpawnState;
 import com.spawnvillage.core.VillageLocatorService;
 import com.spawnvillage.core.VillageSearchStagePlanner;
 import com.spawnvillage.core.VillageSurvivalChecker;
+import net.minecraft.SharedConstants;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.level.ChunkPos;
 
@@ -74,6 +77,8 @@ public final class SpawnVillageVerificationSuite {
 	}
 
 	private static void testCommandRegistrationTree() {
+		SharedConstants.tryDetectVersion();
+		Bootstrap.bootStrap();
 		CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
 		SpawnVillageCommands.registerCommands(dispatcher, null, Commands.CommandSelection.INTEGRATED);
 
@@ -93,7 +98,10 @@ public final class SpawnVillageVerificationSuite {
 		assertFalse(SpawnVillageCommands.hasOperatorPermission((PermissionSet) null), "Null permission set must be denied");
 		assertFalse(SpawnVillageCommands.hasOperatorPermission(PermissionSet.NO_PERMISSIONS), "Non-OP (cheats disabled) must be denied /spawnvillage");
 		assertTrue(SpawnVillageCommands.hasOperatorPermission(PermissionSet.ALL_PERMISSIONS), "OP (gamemaster+) must be allowed /spawnvillage");
-		assertFalse(root.canUse(null), "Brigadier requirement predicate must deny null source");
+		assertTrue(root.getRequirement() instanceof PermissionProviderCheck<?>, "Brigadier requirement must be vanilla PermissionProviderCheck for MC 26.4.1+ CommandBox");
+		PermissionProviderCheck<?> providerCheck = (PermissionProviderCheck<?>) root.getRequirement();
+		assertFalse(providerCheck.test(() -> PermissionSet.NO_PERMISSIONS), "PermissionProviderCheck must deny non-OP");
+		assertTrue(providerCheck.test(() -> PermissionSet.ALL_PERMISSIONS), "PermissionProviderCheck must allow OP");
 	}
 
 	private static void testStagedSearchPlanner() {
