@@ -1,5 +1,7 @@
 # Village Spawn & Respawn Controller (`spawnvillage`)
 
+> **日本語の解説・使い方ドキュメント**: [README.ja.md](README.ja.md)
+
 A server-authoritative Fabric mod for **Minecraft 26.x** (Java 25) that resolves living villages **before full chunk loading** for initial world spawn and reset respawns—eliminating post-spawn warps, avoiding abandoned (zombie) villages, and guaranteeing open-sky safe landing coordinates.
 
 ## Key Features
